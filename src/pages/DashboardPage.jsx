@@ -3,6 +3,9 @@ import { Link } from 'react-router-dom'
 import { Calendar, Users, Sword, Crown, Map, Settings, Plus, Star } from 'lucide-react'
 import { useApp } from '../context/AppContext'
 import { generateQuests } from '../services/questService'
+import LoadingSpinner from '../components/LoadingSpinner'
+import Card from '../components/Card'
+import Button from '../components/Button'
 
 export default function DashboardPage() {
   const { state, dispatch } = useApp()
@@ -37,8 +40,11 @@ export default function DashboardPage() {
   if (loading) {
     return (
       <div className="text-center py-16">
-        <div className="animate-spin w-16 h-16 border-4 border-ring-gold border-t-transparent rounded-full mx-auto mb-4"></div>
-        <p className="text-middle-earth-300">Gandalf is preparing your quests...</p>
+        <LoadingSpinner 
+          size="lg" 
+          variant="ring" 
+          message="Gandalf is preparing your quests..." 
+        />
       </div>
     )
   }
